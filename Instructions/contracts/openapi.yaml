@@ -1,0 +1,134 @@
+openapi: "3.0.3"
+info:
+  title: API de Itens
+  description: >
+    Contrato de API para gerenciamento de itens.
+    Este é um placeholder genérico para servir de referência estrutural.
+  version: "1.0.0"
+  contact:
+    name: Equipe de Desenvolvimento
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Servidor local de desenvolvimento
+
+paths:
+  /items:
+    get:
+      summary: Listar itens
+      description: Retorna a lista de itens cadastrados.
+      operationId: listarItens
+      tags:
+        - Itens
+      parameters:
+        - name: status
+          in: query
+          description: Filtrar por status do item.
+          required: false
+          schema:
+            type: string
+            enum:
+              - ativo
+              - inativo
+      responses:
+        "200":
+          description: Lista de itens retornada com sucesso.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Item"
+    post:
+      summary: Criar item
+      description: Cria um novo item no sistema.
+      operationId: criarItem
+      tags:
+        - Itens
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NovoItem"
+      responses:
+        "201":
+          description: Item criado com sucesso.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+        "400":
+          description: Dados inválidos. Campos obrigatórios ausentes ou formato incorreto.
+        "409":
+          description: Conflito. Já existe um item com o mesmo nome.
+
+  /items/{itemId}:
+    get:
+      summary: Obter item por ID
+      description: Retorna os dados de um item específico.
+      operationId: obterItem
+      tags:
+        - Itens
+      parameters:
+        - name: itemId
+          in: path
+          description: Identificador único do item.
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Item retornado com sucesso.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+        "404":
+          description: Item não encontrado.
+
+components:
+  schemas:
+    Item:
+      type: object
+      description: Representação completa de um item.
+      required:
+        - id
+        - nome
+        - criadoEm
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Identificador único do item.
+        nome:
+          type: string
+          description: Nome do item.
+        descricao:
+          type: string
+          description: Descrição detalhada do item.
+        criadoEm:
+          type: string
+          format: date-time
+          description: Data e hora de criação do item.
+        status:
+          type: string
+          description: Status atual do item.
+          enum:
+            - ativo
+            - inativo
+
+    NovoItem:
+      type: object
+      description: Dados necessários para criar um novo item.
+      required:
+        - nome
+      properties:
+        nome:
+          type: string
+          description: Nome do item (obrigatório).
+        descricao:
+          type: string
+          description: Descrição detalhada do item (opcional).

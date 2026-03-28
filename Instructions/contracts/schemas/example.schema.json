@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "example.schema.json",
+  "title": "Item",
+  "description": "Schema genérico para representação de um item no sistema.",
+  "type": "object",
+  "required": [
+    "id",
+    "nome",
+    "criadoEm",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Identificador único do item."
+    },
+    "nome": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Nome do item. Campo obrigatório e não pode ser vazio."
+    },
+    "descricao": {
+      "type": "string",
+      "description": "Descrição detalhada do item. Campo opcional."
+    },
+    "criadoEm": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data e hora de criação do item no formato ISO 8601."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ativo",
+        "inativo"
+      ],
+      "description": "Status atual do item. Valores permitidos: 'ativo' ou 'inativo'."
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "_erro_esperado": "O campo obrigatório 'nome' está ausente. A validação contra example.schema.json deve falhar com erro de propriedade requerida faltante.",
+  "id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+  "descricao": "Caderno com 200 folhas pautadas, capa dura.",
+  "criadoEm": "2026-03-28T10:30:00Z",
+  "status": "ativo"
+}

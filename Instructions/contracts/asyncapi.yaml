@@ -1,0 +1,122 @@
+asyncapi: "2.6.0"
+info:
+  title: Eventos de Itens
+  description: >
+    Contrato de mensageria assíncrona para eventos relacionados a itens.
+    Este é um placeholder genérico para servir de referência estrutural.
+  version: "1.0.0"
+
+channels:
+  item/criado:
+    description: Canal para eventos de criação de itens.
+    subscribe:
+      summary: Evento emitido quando um novo item é criado.
+      operationId: onItemCriado
+      message:
+        $ref: "#/components/messages/ItemCriado"
+
+  item/atualizado:
+    description: Canal para eventos de atualização de itens.
+    subscribe:
+      summary: Evento emitido quando um item existente é atualizado.
+      operationId: onItemAtualizado
+      message:
+        $ref: "#/components/messages/ItemAtualizado"
+
+components:
+  messages:
+    ItemCriado:
+      name: ItemCriado
+      title: Item Criado
+      summary: Mensagem emitida quando um novo item é registrado no sistema.
+      contentType: application/json
+      payload:
+        $ref: "#/components/schemas/EventoItemCriado"
+
+    ItemAtualizado:
+      name: ItemAtualizado
+      title: Item Atualizado
+      summary: Mensagem emitida quando os dados de um item são alterados.
+      contentType: application/json
+      payload:
+        $ref: "#/components/schemas/EventoItemAtualizado"
+
+  schemas:
+    EventoItemCriado:
+      type: object
+      description: Payload do evento de criação de item.
+      required:
+        - eventoId
+        - timestamp
+        - dados
+      properties:
+        eventoId:
+          type: string
+          format: uuid
+          description: Identificador único do evento.
+        timestamp:
+          type: string
+          format: date-time
+          description: Data e hora em que o evento ocorreu.
+        dados:
+          type: object
+          description: Dados do item criado.
+          required:
+            - id
+            - nome
+            - status
+          properties:
+            id:
+              type: string
+              format: uuid
+              description: Identificador único do item criado.
+            nome:
+              type: string
+              description: Nome do item.
+            descricao:
+              type: string
+              description: Descrição do item (pode ser nula).
+            status:
+              type: string
+              description: Status inicial do item.
+              enum:
+                - ativo
+
+    EventoItemAtualizado:
+      type: object
+      description: Payload do evento de atualização de item.
+      required:
+        - eventoId
+        - timestamp
+        - dados
+      properties:
+        eventoId:
+          type: string
+          format: uuid
+          description: Identificador único do evento.
+        timestamp:
+          type: string
+          format: date-time
+          description: Data e hora em que o evento ocorreu.
+        dados:
+          type: object
+          description: Dados atualizados do item.
+          required:
+            - id
+          properties:
+            id:
+              type: string
+              format: uuid
+              description: Identificador único do item atualizado.
+            nome:
+              type: string
+              description: Novo nome do item (se alterado).
+            descricao:
+              type: string
+              description: Nova descrição do item (se alterada).
+            status:
+              type: string
+              description: Novo status do item (se alterado).
+              enum:
+                - ativo
+                - inativo
